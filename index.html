@@ -3,10 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WhaleDev - Dunia Komputer</title>
+    <title>Dunia Komputer - WhaleDev</title>
+    <style>
+        :root {
+            --navy-dark: #0F2A4A;
+            --navy-medium: #1B3A5C;
+            --text-main: #333333;
+            --text-muted: #6B7280;
+            --white: #FFFFFF;
+            --bg-light: #F8F9FA;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #90E0EF;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-medium));
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: #E0E0E0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--navy-dark);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background-color: #90E0EF;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section-title {
+            color: var(--navy-medium);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--navy-medium);
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+        .articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: var(--navy-dark);
+            margin-bottom: 0.5rem;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .article-content {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            margin-top: 1rem;
+        }
+        .article-content h2 {
+            color: var(--navy-dark);
+            margin-top: 1.5rem;
+        }
+        .article-content p {
+            margin-bottom: 1rem;
+        }
+        .article-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 0.8rem;
+            text-align: left;
+        }
+        table th {
+            background-color: var(--navy-medium);
+            color: var(--white);
+        }
+        footer {
+            background-color: var(--navy-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            nav a {
+                margin: 0 0.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Selamat Datang di WhaleDev</h1>
-    <p>Blog "Dunia Komputer" sedang dalam tahap pembangunan.</p>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">WhaleDev</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#artikel">Artikel</a>
+            <a href="#profil">Profil</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Dunia Komputer</h1>
+        <p>Mengenal Komputer: Pengertian, Fungsi, Peran, Data, dan Sejarah Perkembangan Generasi 1 sampai 5</p>
+        <a href="#artikel" class="btn">Baca Artikel</a>
+    </section>
+
+    <!-- Artikel Section -->
+    <div class="container" id="artikel">
+        <h2 class="section-title">Artikel Edukasi</h2>
+        
+        <div class="article-content">
+            <h2>1. Pengertian Komputer</h2>
+            <p>Komputer adalah perangkat elektronik yang memanipulasi informasi atau data. Komputer mampu menyimpan, mengambil, dan mengolah data. Secara umum, komputer terdiri dari perangkat keras (hardware) dan perangkat lunak (software) yang saling bekerja sama untuk menjalankan perintah pengguna.</p>
+
+            <h2>2. Fungsi Komputer</h2>
+            <p>Secara garis besar, komputer menjalankan empat fungsi dasar yang dikenal sebagai siklus pengolahan data:</p>
+            <ul>
+                <li><strong>Input (masukan):</strong> menerima data atau perintah dari pengguna melalui perangkat masukan seperti keyboard, mouse, scanner, atau mikrofon.</li>
+                <li><strong>Proses (pengolahan):</strong> mengolah data menjadi informasi menggunakan CPU (Central Processing Unit) sesuai program yang dijalankan.</li>
+                <li><strong>Output (keluaran):</strong> menampilkan hasil pengolahan melalui perangkat keluaran seperti monitor, printer, dan speaker.</li>
+                <li><strong>Storage (penyimpanan):</strong> menyimpan data, program, dan hasil pengolahan pada memori atau media penyimpanan seperti hard disk, SSD, dan flash disk.</li>
+            </ul>
+
+            <h2>3. Peran Komputer</h2>
+            <p>Komputer memiliki peran yang sangat luas di berbagai bidang, antara lain:</p>
+            <ul>
+                <li><strong>Pendidikan:</strong> sebagai media pembelajaran, sumber informasi, dan alat bantu mengajar.</li>
+                <li><strong>Kesehatan:</strong> untuk rekam medis, analisis citra medis, dan pemantauan pasien.</li>
+                <li><strong>Bisnis dan Ekonomi:</strong> untuk transaksi, akuntansi, pemasaran digital, dan analisis data.</li>
+                <li><strong>Komunikasi:</strong> sebagai sarana komunikasi melalui email, media sosial, dan konferensi video.</li>
+                <li><strong>Hiburan:</strong> untuk bermain game, menonton film, dan mendengarkan musik.</li>
+            </ul>
+
+            <h2>4. Data</h2>
+            <p>Data adalah kumpulan fakta atau informasi mentah yang belum diolah. Dalam komputer, data dapat berupa angka, teks, gambar, audio, atau video. Data yang telah diolah menjadi informasi yang bermanfaat bagi pengguna. Pengolahan data dilakukan oleh CPU melalui siklus input-proses-output.</p>
+
+            <h2>5. Sejarah Perkembangan Generasi 1 sampai 5</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Generasi</th>
+                        <th>Tahun</th>
+                        <th>Teknologi Utama</th>
+                        <th>Ciri Khas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Generasi 1</td>
+                        <td>1940–1950-an</td>
+                        <td>Tabung vakum</td>
+                        <td>Ukuran besar, panas, konsumsi listrik tinggi</td>
+                    </tr>
+                    <tr>
+                        <td>Generasi 2</td>
+                        <td>1950–1960-an</td>
+                        <td>Transistor</td>
+                        <td>Lebih kecil, lebih cepat, lebih hemat listrik</td>
+                    </tr>
+                    <tr>
+                        <td>Generasi 3</td>
+                        <td>1960–1970-an</td>
+                        <td>Sirkuit terpadu (IC)</td>
+                        <td>Ukuran semakin kecil, kecepatan meningkat</td>
+                    </tr>
+                    <tr>
+                        <td>Generasi 4</td>
+                        <td>1970–1980-an</td>
+                        <td>Mikroprosesor</td>
+                        <td>PC mulai muncul, ukuran desktop</td>
+                    </tr>
+                    <tr>
+                        <td>Generasi 5</td>
+                        <td>1980–sekarang</td>
+                        <td>Kecerdasan Buatan (AI)</td>
+                        <td>Komputer dapat berpikir, belajar, dan berkomunikasi</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Profil Section -->
+    <div class="container" id="profil">
+        <h2 class="section-title">Profil Penulis</h2>
+        <div class="card">
+            <h3>Abdul Azis Surya</h3>
+            <p>Mahasiswa Sistem Informasi | Calon Game Developer | Menulis kode, merangkai cerita, dan bermimpi jadi Game Developer.</p>
+            <p><strong>WhaleDev</strong> — identitas yang lahir dari nama Phállaina (paus) dan semangat belajar teknologi.</p>
+        </div>
+    </div>
+
+    <!-- Kontak Section -->
+    <div class="container" id="kontak">
+        <h2 class="section-title">Kontak</h2>
+        <div class="card">
+            <p>Email: <a href="mailto:abdulazissurya0123@gmail.com">abdulazissurya0123@gmail.com</a></p>
+            <p>GitHub: <a href="https://github.com/whaledev-id" target="_blank">whaledev-id</a></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 WhaleDev — Dunia Komputer. Dibuat dengan ❤️ di Linux Mint.</p>
+    </footer>
+
 </body>
 </html>
