@@ -1,293 +1,241 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dunia Komputer - WhaleDev</title>
-    <style>
-        :root {
-            --navy-dark: #0F2A4A;
-            --navy-medium: #1B3A5C;
-            --text-main: #333333;
-            --text-muted: #6B7280;
-            --white: #FFFFFF;
-            --bg-light: #F8F9FA;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        header {
-            background-color: var(--navy-dark);
-            color: var(--white);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            margin-left: 1.5rem;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: #90E0EF;
-        }
-        .hero {
-            background: linear-gradient(135deg, var(--navy-dark), var(--navy-medium));
-            color: var(--white);
-            text-align: center;
-            padding: 4rem 2rem;
-        }
-        .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-        }
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            color: #E0E0E0;
-        }
-        .btn {
-            display: inline-block;
-            background-color: var(--white);
-            color: var(--navy-dark);
-            padding: 0.8rem 1.5rem;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-        .btn:hover {
-            background-color: #90E0EF;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
-        .section-title {
-            color: var(--navy-medium);
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            border-bottom: 3px solid var(--navy-medium);
-            display: inline-block;
-            padding-bottom: 0.3rem;
-        }
-        .articles {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-        .card {
-            background: var(--white);
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            padding: 1.5rem;
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .card h3 {
-            color: var(--navy-dark);
-            margin-bottom: 0.5rem;
-        }
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-        .article-content {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            margin-top: 1rem;
-        }
-        .article-content h2 {
-            color: var(--navy-dark);
-            margin-top: 1.5rem;
-        }
-        .article-content p {
-            margin-bottom: 1rem;
-        }
-        .article-content ul {
-            margin-left: 1.5rem;
-            margin-bottom: 1rem;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1rem 0;
-        }
-        table th, table td {
-            border: 1px solid #ddd;
-            padding: 0.8rem;
-            text-align: left;
-        }
-        table th {
-            background-color: var(--navy-medium);
-            color: var(--white);
-        }
-        footer {
-            background-color: var(--navy-dark);
-            color: var(--white);
-            text-align: center;
-            padding: 1.5rem;
-            margin-top: 3rem;
-        }
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 0.5rem;
-            }
-            nav a {
-                margin: 0 0.5rem;
-            }
-            .hero h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dunia Komputer</title>
+<style>
+:root{--navy:#0F2A4A;--navy2:#1B3A5C;--text:#fff;--muted:#B8C6D8;--card:#132E4D;--border:rgba(255,255,255,.12);--accent:#38BDF8}
+html[data-theme="light"]{--navy:#EEF4FA;--navy2:#fff;--text:#333;--muted:#6B7280;--card:#fff;--border:#E2E8F0;--accent:#0F2A4A}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--navy);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+#progress{position:fixed;top:0;left:0;height:4px;background:var(--accent);width:0;z-index:99}
+header{position:sticky;top:0;background:var(--navy2);border-bottom:1px solid var(--border);z-index:50}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:bold;font-size:22px}.logo span{color:var(--accent)}
+.menu{display:flex;gap:22px;align-items:center}.menu a{color:var(--muted);font-weight:bold}
+button{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 16px;border-radius:999px;font-weight:bold}
+#hamburger{display:none}
+.hero{max-width:1100px;margin:auto;padding:80px 20px 50px;text-align:center}
+.hero h1{font-size:52px;line-height:1.15}.hero p{color:var(--muted);margin:18px auto;max-width:650px}
+.wrap{max-width:1100px;margin:auto;padding:30px 20px 70px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tools input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.filter.active{background:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:26px;box-shadow:0 12px 35px rgba(0,0,0,.18);cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-5px)}
+.label{display:block;font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.muted{color:var(--muted)}
+.tag{font-size:12px;border:1px solid var(--border);padding:4px 10px;border-radius:999px}
+section{padding:50px 0}
+.reader{max-width:800px;margin:auto}
+.reader h1{font-size:44px;line-height:1.2;margin:14px 0}
+.article-body{font-size:18px;margin-top:28px}
+.article-body p{margin-bottom:18px}
+pre{background:#071426;color:#E5F3FF;padding:18px;border-radius:16px;overflow:auto}
+.profile{display:flex;gap:22px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:28px}
+.avatar{width:90px;height:90px;border-radius:50%;background:var(--accent);display:grid;place-items:center;font-size:40px}
+details{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 22px;margin-bottom:12px}
+footer{border-top:1px solid var(--border);padding:35px;text-align:center;color:var(--muted)}
+#toTop{position:fixed;right:20px;bottom:20px;display:none}
+.hidden{display:none!important}
+@media(max-width:720px){
+  #hamburger{display:block}
+  .menu{display:none;position:absolute;top:68px;left:16px;right:16px;background:var(--navy2);border-radius:20px;padding:20px;flex-direction:column;align-items:flex-start}
+  .menu.open{display:flex}
+  .hero h1{font-size:38px}
+  .profile{flex-direction:column;text-align:center}
+}
+</style>
 </head>
 <body>
+<div id="progress"></div>
+<header>
+  <nav class="nav">
+    <a class="logo" href="#home">Dunia<span>Komputer</span></a>
+    <button id="hamburger">☰</button>
+    <div class="menu" id="menu">
+      <a href="#home">Home</a><a href="#artikel">Artikel</a>
+      <a href="#profil">Profil</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a>
+      <button id="themeBtn">☀️ / 🌙</button>
+    </div>
+  </nav>
+</header>
 
-    <!-- Header -->
-    <header>
-        <div class="logo">WhaleDev</div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#artikel">Artikel</a>
-            <a href="#profil">Profil</a>
-            <a href="#kontak">Kontak</a>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <h1>Dunia Komputer</h1>
-        <p>Mengenal Komputer: Pengertian, Fungsi, Peran, Data, dan Sejarah Perkembangan Generasi 1 sampai 5</p>
-        <a href="#artikel" class="btn">Baca Artikel</a>
+<main id="homePage">
+  <div class="hero" id="home">
+    <h1 id="heroTitle"></h1><p id="heroText"></p>
+    <a href="#artikel"><button>Baca Artikel</button></a>
+  </div>
+  <div class="wrap">
+    <section id="artikel">
+      <span class="label">Artikel</span>
+      <h2 style="font-size:36px;margin-bottom:20px">Artikel Terbaru</h2>
+      <div class="tools">
+        <input id="search" placeholder="Cari artikel...">
+        <span id="filters"></span>
+      </div>
+      <div class="grid" id="articleGrid"></div>
     </section>
 
-    <!-- Artikel Section -->
-    <div class="container" id="artikel">
-        <h2 class="section-title">Artikel Edukasi</h2>
-        
-        <div class="article-content">
-            <h2>1. Pengertian Komputer</h2>
-            <p>Komputer adalah perangkat elektronik yang memanipulasi informasi atau data. Komputer mampu menyimpan, mengambil, dan mengolah data. Secara umum, komputer terdiri dari perangkat keras (hardware) dan perangkat lunak (software) yang saling bekerja sama untuk menjalankan perintah pengguna.</p>
+    <section id="profil">
+      <span class="label">Profil</span>
+      <div class="profile">
+        <div class="avatar">🐋</div>
+        <div><h2 id="profileName"></h2><p class="muted" id="profileRole"></p><p id="profileBio"></p></div>
+      </div>
+    </section>
 
-            <h2>2. Fungsi Komputer</h2>
-            <p>Secara garis besar, komputer menjalankan empat fungsi dasar yang dikenal sebagai siklus pengolahan data:</p>
-            <ul>
-                <li><strong>Input (masukan):</strong> menerima data atau perintah dari pengguna melalui perangkat masukan seperti keyboard, mouse, scanner, atau mikrofon.</li>
-                <li><strong>Proses (pengolahan):</strong> mengolah data menjadi informasi menggunakan CPU (Central Processing Unit) sesuai program yang dijalankan.</li>
-                <li><strong>Output (keluaran):</strong> menampilkan hasil pengolahan melalui perangkat keluaran seperti monitor, printer, dan speaker.</li>
-                <li><strong>Storage (penyimpanan):</strong> menyimpan data, program, dan hasil pengolahan pada memori atau media penyimpanan seperti hard disk, SSD, dan flash disk.</li>
-            </ul>
+    <section id="faq">
+      <span class="label">FAQ</span>
+      <h2 style="font-size:36px;margin-bottom:20px">Pertanyaan Umum</h2>
+      <div id="faqList"></div>
+    </section>
 
-            <h2>3. Peran Komputer</h2>
-            <p>Komputer memiliki peran yang sangat luas di berbagai bidang, antara lain:</p>
-            <ul>
-                <li><strong>Pendidikan:</strong> sebagai media pembelajaran, sumber informasi, dan alat bantu mengajar.</li>
-                <li><strong>Kesehatan:</strong> untuk rekam medis, analisis citra medis, dan pemantauan pasien.</li>
-                <li><strong>Bisnis dan Ekonomi:</strong> untuk transaksi, akuntansi, pemasaran digital, dan analisis data.</li>
-                <li><strong>Komunikasi:</strong> sebagai sarana komunikasi melalui email, media sosial, dan konferensi video.</li>
-                <li><strong>Hiburan:</strong> untuk bermain game, menonton film, dan mendengarkan musik.</li>
-            </ul>
+    <section id="kontak">
+      <span class="label">Kontak</span>
+      <h2 style="font-size:36px">Kontak</h2>
+      <p class="muted" id="contactText"></p>
+    </section>
+  </div>
+</main>
 
-            <h2>4. Data</h2>
-            <p>Data adalah kumpulan fakta atau informasi mentah yang belum diolah. Dalam komputer, data dapat berupa angka, teks, gambar, audio, atau video. Data yang telah diolah menjadi informasi yang bermanfaat bagi pengguna. Pengolahan data dilakukan oleh CPU melalui siklus input-proses-output.</p>
+<main id="readerPage" class="hidden">
+  <div class="wrap reader">
+    <p class="muted">Home &gt; Artikel &gt; <span id="crumb"></span></p>
+    <button onclick="closeArticle()" style="margin:18px 0">← Kembali</button>
+    <button onclick="changeFont(-1)">A-</button>
+    <button onclick="changeFont(0)">A</button>
+    <button onclick="changeFont(1)">A+</button>
+    <span class="label" id="readCategory" style="margin-top:20px"></span>
+    <h1 id="readTitle"></h1>
+    <p class="muted" id="readMeta"></p>
+    <div class="article-body" id="readBody"></div>
+  </div>
+</main>
 
-            <h2>5. Sejarah Perkembangan Generasi 1 sampai 5</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Generasi</th>
-                        <th>Tahun</th>
-                        <th>Teknologi Utama</th>
-                        <th>Ciri Khas</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Generasi 1</td>
-                        <td>1940–1950-an</td>
-                        <td>Tabung vakum</td>
-                        <td>Ukuran besar, panas, konsumsi listrik tinggi</td>
-                    </tr>
-                    <tr>
-                        <td>Generasi 2</td>
-                        <td>1950–1960-an</td>
-                        <td>Transistor</td>
-                        <td>Lebih kecil, lebih cepat, lebih hemat listrik</td>
-                    </tr>
-                    <tr>
-                        <td>Generasi 3</td>
-                        <td>1960–1970-an</td>
-                        <td>Sirkuit terpadu (IC)</td>
-                        <td>Ukuran semakin kecil, kecepatan meningkat</td>
-                    </tr>
-                    <tr>
-                        <td>Generasi 4</td>
-                        <td>1970–1980-an</td>
-                        <td>Mikroprosesor</td>
-                        <td>PC mulai muncul, ukuran desktop</td>
-                    </tr>
-                    <tr>
-                        <td>Generasi 5</td>
-                        <td>1980–sekarang</td>
-                        <td>Kecerdasan Buatan (AI)</td>
-                        <td>Komputer dapat berpikir, belajar, dan berkomunikasi</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
+<footer>© 2026 Dunia Komputer • WhaleDev</footer>
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Atas</button>
 
-    <!-- Profil Section -->
-    <div class="container" id="profil">
-        <h2 class="section-title">Profil Penulis</h2>
-        <div class="card">
-            <h3>Abdul Azis Surya</h3>
-            <p>Mahasiswa Sistem Informasi | Calon Game Developer | Menulis kode, merangkai cerita, dan bermimpi jadi Game Developer.</p>
-            <p><strong>WhaleDev</strong> — identitas yang lahir dari nama Phállaina (paus) dan semangat belajar teknologi.</p>
-        </div>
-    </div>
+<script>
+/* =====================================================
+   ⭐⭐⭐ ISI KONTEN KAMU DI SINI ⭐⭐⭐
+   Cukup edit bagian ini aja.
+   Jangan hapus tanda koma , dan tanda kutip " "
+===================================================== */
 
-    <!-- Kontak Section -->
-    <div class="container" id="kontak">
-        <h2 class="section-title">Kontak</h2>
-        <div class="card">
-            <p>Email: <a href="mailto:abdulazissurya0123@gmail.com">abdulazissurya0123@gmail.com</a></p>
-            <p>GitHub: <a href="https://github.com/whaledev-id" target="_blank">whaledev-id</a></p>
-        </div>
-    </div>
+// 1) PROFIL & JUDUL WEBSITE
+const profil = {
+  heroTitle: "Selamat Datang di Dunia Komputer",
+  heroText: "Tulis deskripsi website kamu di sini.",
+  nama: "WhaleDev",
+  role: "Tulis peran kamu di sini",
+  bio: "Tulis bio singkat kamu di sini.",
+  kontak: "Tulis email / sosial media kamu di sini."
+};
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 WhaleDev — Dunia Komputer. Dibuat dengan ❤️ di Linux Mint.</p>
-    </footer>
+// 2) ARTIKEL
+// Mau tambah artikel? Copy satu blok { ... }, paste di bawahnya.
+const articles = [
+  {
+    title: "GANTI JUDUL ARTIKEL 1 DI SINI",
+    category: "Dasar Komputer",
+    tags: ["komputer", "pemula"],
+    excerpt: "Tulis ringkasan pendek artikel 1 di sini.",
+    date: "21 Desember 2026",
+    content: `
+      <p>Tulis isi artikel kamu di sini.</p>
+      <h2>Sub Judul</h2>
+      <p>Tulis penjelasan lanjutannya di sini.</p>
+    `
+  },
+  {
+    title: "GANTI JUDUL ARTIKEL 2 DI SINI",
+    category: "Hardware",
+    tags: ["hardware"],
+    excerpt: "Tulis ringkasan pendek artikel 2 di sini.",
+    date: "21 Desember 2026",
+    content: `
+      <p>Tulis isi artikel kedua kamu di sini.</p>
+      <pre>Contoh kode ditulis di sini</pre>
+    `
+  }
+];
 
+// 3) FAQ
+const faqs = [
+  { q: "Tulis pertanyaan di sini?", a: "Tulis jawabannya di sini." },
+  { q: "Pertanyaan kedua?", a: "Jawaban kedua." }
+];
+
+/* =====================================================
+   ⛔ DI BAWAH INI JANGAN DIEDIT DULU
+   Ini mesinnya: search, filter, buka artikel, dark mode
+===================================================== */
+let activeCategory = "Semua", fontSize = 18;
+heroTitle.textContent = profil.heroTitle;
+heroText.textContent = profil.heroText;
+profileName.textContent = profil.nama;
+profileRole.textContent = profil.role;
+profileBio.textContent = profil.bio;
+contactText.textContent = profil.kontak;
+
+function readingTime(t){
+  return Math.max(1, Math.ceil(t.replace(/<[^>]*>/g,"").split(/\s+/).length/200)) + " menit baca";
+}
+function render(){
+  const cats = ["Semua", ...new Set(articles.map(a=>a.category))];
+  filters.innerHTML = cats.map(c =>
+    `<button class="filter ${c===activeCategory?'active':''}" onclick="activeCategory='${c}';render()">${c}</button>`
+  ).join(" ");
+  const key = search.value.toLowerCase();
+  articleGrid.innerHTML = articles
+    .map((a,i)=>({a,i}))
+    .filter(({a})=>activeCategory==="Semua"||a.category===activeCategory)
+    .filter(({a})=>(a.title+a.excerpt+a.tags.join(" ")).toLowerCase().includes(key))
+    .map(({a,i})=>`
+      <article class="card" onclick="openArticle(${i})">
+        <span class="label">${a.category}</span>
+        <h3>${a.title}</h3><p class="muted">${a.excerpt}</p>
+        <p class="muted" style="margin:14px 0">${a.date} • ${readingTime(a.content)}</p>
+        ${a.tags.map(t=>`<span class="tag">#${t}</span>`).join(" ")}
+      </article>`).join("");
+}
+function openArticle(i){
+  const a = articles[i];
+  homePage.classList.add("hidden");
+  readerPage.classList.remove("hidden");
+  crumb.textContent = a.title;
+  readCategory.textContent = a.category;
+  readTitle.textContent = a.title;
+  readMeta.textContent = a.date+" • "+readingTime(a.content)+" • oleh "+profil.nama;
+  readBody.innerHTML = a.content;
+  window.scrollTo(0,0);
+}
+function closeArticle(){
+  readerPage.classList.add("hidden");
+  homePage.classList.remove("hidden");
+}
+function changeFont(s){
+  fontSize = s===0 ? 18 : Math.min(24,Math.max(15,fontSize+s));
+  readBody.style.fontSize = fontSize+"px";
+}
+faqList.innerHTML = faqs.map(f=>`<details><summary><b>${f.q}</b></summary><p class="muted">${f.a}</p></details>`).join("");
+search.addEventListener("input", render);
+hamburger.onclick = ()=>menu.classList.toggle("open");
+themeBtn.onclick = ()=>{
+  const h=document.documentElement;
+  h.dataset.theme = h.dataset.theme==="dark" ? "light" : "dark";
+};
+window.addEventListener("scroll",()=>{
+  const h=document.documentElement;
+  progress.style.width = h.scrollTop/(h.scrollHeight-h.clientHeight)*100+"%";
+  toTop.style.display = h.scrollTop>500 ? "block" : "none";
+});
+render();
+</script>
 </body>
 </html>
